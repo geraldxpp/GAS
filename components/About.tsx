@@ -1,5 +1,5 @@
+import Image from "next/image";
 import {
-  Building2,
   DraftingCompass,
   Eye,
   HardHat,
@@ -28,8 +28,9 @@ import { siteConfig } from "@/lib/site";
  *    5. HSE Commitment   — dedicated safety band (key B2B/B2G signal)
  *    6. <CtaBanner />    — closing conversion prompt
  *
- *  The company narrative below is drafted from the brand brief.
- *  TODO: review wording with the client before launch.
+ *  The company narrative is drawn from the official company profile:
+ *  incorporation details (CAC, RC 688521), operations history and the
+ *  equipment schedule.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
@@ -82,7 +83,7 @@ export default function About() {
       <PageHeader
         eyebrow="About Us"
         title="Engineering With Precision. Delivering With Integrity."
-        description="Gas Contracting Company Nigeria Limited is a civil engineering and infrastructure firm headquartered in Abuja, serving public and private sector clients nationwide."
+        description="Gas Contracting Company Limited is an engineering design and construction firm headquartered in Abuja, serving federal, state and private sector clients nationwide since 2007."
       />
 
       {/* ── 2. Who We Are ──────────────────────────────────────────────── */}
@@ -96,38 +97,37 @@ export default function About() {
             />
             <div className="mt-6 space-y-5 text-lg leading-relaxed text-slate-600">
               <p>
-                From our head office in Kado, Abuja, we plan and execute civil
-                works, water resources infrastructure, project management and
-                procurement programmes across Nigeria. Our teams combine
-                disciplined engineering practice with deep knowledge of local
-                operating conditions.
+                Incorporated in Nigeria on 23 April 2007 (RC 688521), Gas
+                Contracting Company Limited is an engineering design and
+                construction company headquartered in Abuja. Privately owned,
+                the company enjoys the financial and technical backing of
+                strong financial institutions and investors from both Nigeria
+                and Lebanon.
               </p>
               <p>
-                Whether rehabilitating a dam, opening up a road corridor or
-                managing delivery on behalf of a ministry, we bring the same
-                standard: precise engineering, honest reporting and an
-                uncompromising safety culture.
+                Our directors and engineers have delivered for private,
+                public, industrial and commercial clients at every level —
+                with deep specialisation in roads and bridges, alongside dam
+                rehabilitation, buildings and urban infrastructure. A
+                company-owned fleet of over 100 plant and equipment units can
+                be mobilised to any project in Nigeria within one week.
               </p>
             </div>
           </FadeIn>
 
-          {/* Head-office visual — CSS placeholder until photography exists. */}
+          {/* Company-owned haulage fleet — from the official profile. */}
           <FadeIn delay={0.15}>
             <figure>
-              {/*
-                TODO: replace with a real photo of the head office or a
-                flagship site: <Image src="/images/head-office.jpg" … />
-              */}
-              <div
-                className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-brand-800 to-brand-950"
-                role="img"
-                aria-label="Placeholder graphic representing the company head office"
-              >
-                <div aria-hidden className="absolute inset-0 bg-blueprint-grid" />
-                <Building2 size={120} className="relative text-white/15" aria-hidden />
-              </div>
+              <Image
+                src="/images/fleet.jpg"
+                alt="Rows of company-owned articulated dump trucks lined up on site"
+                width={960}
+                height={720}
+                className="aspect-[4/3] w-full rounded-2xl object-cover"
+              />
               <figcaption className="mt-4 text-sm text-slate-500">
-                Head Office — {siteConfig.address}
+                Part of the company-owned equipment fleet · Head Office —{" "}
+                {siteConfig.address}
               </figcaption>
             </figure>
           </FadeIn>

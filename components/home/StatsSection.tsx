@@ -12,9 +12,12 @@
  *  Accessibility: users with `prefers-reduced-motion` see the final
  *  values immediately, with no count-up.
  *
- *  ⚠️ TODO: every figure below is a PLACEHOLDER. Replace with verified
- *  company statistics before launch — overstating track record is a
- *  credibility risk in B2G procurement.
+ *  Figures are derived from the official company profile (2026):
+ *    - Years: incorporated 23 April 2007 (CAC certificate).
+ *    - ₦11B+: sum of the executed-projects schedule (₦11.48B).
+ *    - 100+ equipment units: company-owned plant list (105 units).
+ *    - States: Plateau, FCT, Delta, Nasarawa, Katsina, Adamawa, Anambra +
+ *      client engagements beyond.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
@@ -25,17 +28,18 @@ import SectionHeading from "@/components/shared/SectionHeading";
 
 type Stat = {
   value: number;
-  /** Rendered after the number, e.g. "+" → "40+". */
+  /** Rendered before the number, e.g. "₦" → "₦11B+". */
+  prefix?: string;
+  /** Rendered after the number, e.g. "+" → "19+". */
   suffix: string;
   label: string;
 };
 
-/* TODO: placeholder figures — swap in real, verifiable numbers. */
 const stats: Stat[] = [
-  { value: 40, suffix: "+", label: "Projects Delivered Nationwide" },
-  { value: 12, suffix: "+", label: "Years of Sector Experience" },
-  { value: 15, suffix: "+", label: "States Served Across Nigeria" },
-  { value: 1_000_000, suffix: "+", label: "Safe Man-Hours Worked" },
+  { value: 19, suffix: "", label: "Years of Engineering Delivery" },
+  { value: 11, prefix: "₦", suffix: "B+", label: "Contract Value Executed" },
+  { value: 100, suffix: "+", label: "Owned Plant & Equipment Units" },
+  { value: 8, suffix: "+", label: "States Served Across Nigeria" },
 ];
 
 /** Compact formatter: 1_000_000 → "1M", 1_500 → "1.5K". */
@@ -46,7 +50,7 @@ const formatValue = (n: number) =>
   }).format(n);
 
 /** A single counting figure. Extracted so each stat owns its own refs. */
-function StatCounter({ value, suffix, label }: Stat) {
+function StatCounter({ value, prefix, suffix, label }: Stat) {
   const numberRef = useRef<HTMLSpanElement>(null);
   const isInView = useInView(numberRef, { once: true, margin: "-40px" });
   const prefersReducedMotion = useReducedMotion();
@@ -74,6 +78,7 @@ function StatCounter({ value, suffix, label }: Stat) {
   return (
     <div className="text-center">
       <p className="text-4xl font-extrabold tracking-tight text-accent-400 sm:text-5xl">
+        {prefix}
         {/* Span starts at 0 and is mutated imperatively by the animation. */}
         <span ref={numberRef}>0</span>
         {suffix}

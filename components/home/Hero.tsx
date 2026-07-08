@@ -62,10 +62,11 @@ export default function Hero() {
           {/* Supporting copy — condensed mission statement. */}
           <FadeIn delay={0.2}>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
-              Gas Contracting Company Nigeria Limited delivers civil
-              engineering, water resources infrastructure, project management
-              and procurement solutions — executed safely, to specification
-              and on schedule for public and private sector clients.
+              Gas Contracting Company Limited is an engineering design and
+              construction company delivering roads, bridges, dams, buildings
+              and urban infrastructure — executed safely, to specification
+              and on schedule for federal, state and private sector clients
+              since 2007.
             </p>
           </FadeIn>
 
@@ -94,16 +95,17 @@ export default function Hero() {
             </div>
           </FadeIn>
 
-          {/* Trust strip — quick credibility signals for B2B/B2G visitors. */}
+          {/* Trust strip — quick credibility signals for B2B/B2G visitors.
+              RC number and year are from the CAC Certificate of Incorporation. */}
           <FadeIn delay={0.45}>
             <ul className="mt-14 flex flex-wrap items-center gap-x-10 gap-y-4 text-sm font-medium text-slate-300">
               <li className="flex items-center gap-2">
                 <ShieldCheck size={18} className="text-accent-400" aria-hidden />
-                Safety-First Delivery
+                RC 688521 · Incorporated 2007
               </li>
               <li className="flex items-center gap-2">
                 <Landmark size={18} className="text-accent-400" aria-hidden />
-                Government &amp; Private Sector Projects
+                Federal, State &amp; Private Sector Clients
               </li>
             </ul>
           </FadeIn>

@@ -41,25 +41,31 @@ components/
 lib/site.ts             Company identity + nav links (single source of truth)
 ```
 
-## Swapping In the Real Portfolio Data
+## Company Data Sources
 
-Open [`components/Portfolio.tsx`](components/Portfolio.tsx) and replace the
-entries in the `portfolioProjects` array. Each entry must match the
-`PortfolioProject` interface (TypeScript will flag anything missing).
-Filter buttons are **derived from the data**, so new categories appear
-automatically. When photos arrive, drop them in `public/projects/` and
-follow the `TODO` inside `ProjectCard` to switch from the branded CSS
-placeholder to `next/image`.
+All company facts are from official documents in the company profile PDF:
+name & RC 688521 (CAC Certificate of Incorporation, 23 April 2007),
+registered address (Corporate Affairs certificate), phones/email/web
+(letterhead), executed projects & contract values (profile schedule),
+equipment fleet (profile plant list). The logo in `public/brand/` and the
+photography in `public/projects/` + `public/images/` were extracted from
+the same profile document.
 
-## Pre-Launch Checklist (placeholders to replace)
+## Portfolio Data
 
-- [ ] `lib/site.ts` — real **phone**, **email**, **domain** and **RC number**
-- [ ] `components/home/StatsSection.tsx` — verified impact figures
-- [ ] `components/Portfolio.tsx` — real project list (arriving tomorrow)
-- [ ] `components/About.tsx` — confirm vision wording + company narrative
-- [ ] Hero / About visuals — replace CSS placeholders with photography
+The 13 projects in [`components/Portfolio.tsx`](components/Portfolio.tsx)
+are the company's real executed projects. Each entry matches the
+`PortfolioProject` interface; filter buttons are **derived from the
+data**, so edits update the UI automatically. Card images are genuine
+site photography, representative of each work type — swap any card's
+`image` if project-specific photos become available.
+
+## Pre-Launch Checklist
+
+- [ ] Confirm the Wellcarlton car park location (assumed Abuja)
+- [ ] Confirm vision wording in `components/About.tsx` with the client
 - [ ] `app/contact/page.tsx` — wire the enquiry form to a backend
-- [ ] Replace the icon wordmark in Navbar/Footer with the final logo asset
+- [ ] Point the `gascontracting.biz` domain (or new domain) at the deployment
 
 ## Design System Notes
 

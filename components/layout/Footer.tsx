@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { HardHat, Mail, MapPin, Phone } from "lucide-react";
+import Image from "next/image";
+import { Mail, MapPin, Phone } from "lucide-react";
 
 import { navLinks, siteConfig } from "@/lib/site";
 
@@ -24,23 +25,20 @@ export default function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         {/* ── 1. Brand ─────────────────────────────────────────────────── */}
         <div>
-          <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-md bg-accent-500 text-brand-950">
-              <HardHat size={22} strokeWidth={2.2} aria-hidden />
-            </span>
-            <span className="leading-tight">
-              <span className="block text-sm font-extrabold uppercase tracking-[0.18em] text-white">
-                Gas Contracting
-              </span>
-              <span className="block text-[10px] font-medium uppercase tracking-[0.3em] text-slate-400">
-                Company Nigeria Ltd
-              </span>
-            </span>
-          </div>
+          {/* Official wordmark on a white chip for contrast on navy. */}
+          <span className="inline-block rounded-lg bg-white px-3 py-2">
+            <Image
+              src="/brand/logo.png"
+              alt={siteConfig.name}
+              width={521}
+              height={185}
+              className="h-9 w-auto"
+            />
+          </span>
           <p className="mt-5 text-sm leading-relaxed text-slate-400">
-            Sustainable, high-quality infrastructure and engineering solutions
-            that drive economic growth and community development across
-            Nigeria.
+            An Abuja-based engineering design and construction company —
+            delivering roads, bridges, dams, buildings and urban
+            infrastructure across Nigeria since 2007.
           </p>
           {/* TODO: add social media icon links here when accounts exist. */}
         </div>
@@ -88,12 +86,22 @@ export default function Footer() {
               <MapPin size={18} className="mt-0.5 shrink-0 text-accent-400" aria-hidden />
               {siteConfig.address}
             </p>
-            <p className="flex items-center gap-3">
-              <Phone size={18} className="shrink-0 text-accent-400" aria-hidden />
-              <a href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`} className="transition hover:text-accent-400">
-                {siteConfig.phone}
-              </a>
-            </p>
+            {/* All three official lines from the company letterhead. */}
+            <div className="flex items-start gap-3">
+              <Phone size={18} className="mt-0.5 shrink-0 text-accent-400" aria-hidden />
+              <ul className="space-y-1">
+                {siteConfig.phones.map((phone) => (
+                  <li key={phone}>
+                    <a
+                      href={`tel:${phone.replace(/[^+\d]/g, "")}`}
+                      className="transition hover:text-accent-400"
+                    >
+                      {phone}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <p className="flex items-center gap-3">
               <Mail size={18} className="shrink-0 text-accent-400" aria-hidden />
               <a href={`mailto:${siteConfig.email}`} className="transition hover:text-accent-400">

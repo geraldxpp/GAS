@@ -30,10 +30,11 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   keywords: [
     "civil engineering Nigeria",
+    "road construction Nigeria",
+    "bridge construction Nigeria",
     "dam rehabilitation",
-    "dredging contractor",
     "construction company Abuja",
-    "infrastructure Nigeria",
+    "Gas Contracting Company Limited",
   ],
   openGraph: {
     type: "website",

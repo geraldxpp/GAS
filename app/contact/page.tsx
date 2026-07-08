@@ -22,35 +22,41 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Gas Contracting Company Nigeria Limited — request a proposal or discuss your infrastructure project.",
+    "Get in touch with Gas Contracting Company Limited — request a proposal or discuss your infrastructure project.",
 };
 
-/* Contact channels rendered as cards. Values come from lib/site.ts. */
+/* Contact channels rendered as cards. Values come from lib/site.ts
+   (sourced from the company letterhead and CAC certificate). */
 type ContactChannel = {
   icon: LucideIcon;
   label: string;
-  value: string;
-  href?: string;
+  /** One or more lines; each may carry a tel:/mailto: link. */
+  entries: Array<{ value: string; href?: string }>;
 };
 
 const channels: ContactChannel[] = [
-  { icon: MapPin, label: "Head Office", value: siteConfig.address },
+  {
+    icon: MapPin,
+    label: "Head Office",
+    entries: [{ value: siteConfig.address }],
+  },
   {
     icon: Phone,
-    label: "Phone", // TODO: placeholder number — update in lib/site.ts
-    value: siteConfig.phone,
-    href: `tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`,
+    label: "Phone",
+    entries: siteConfig.phones.map((phone) => ({
+      value: phone,
+      href: `tel:${phone.replace(/[^+\d]/g, "")}`,
+    })),
   },
   {
     icon: Mail,
-    label: "Email", // TODO: placeholder address — update in lib/site.ts
-    value: siteConfig.email,
-    href: `mailto:${siteConfig.email}`,
+    label: "Email",
+    entries: [{ value: siteConfig.email, href: `mailto:${siteConfig.email}` }],
   },
   {
     icon: Clock,
     label: "Working Hours",
-    value: "Monday – Friday, 8:00 – 17:00 WAT",
+    entries: [{ value: "Monday – Friday, 8:00 – 17:00 WAT" }],
   },
 ];
 
@@ -92,18 +98,23 @@ export default function ContactPage() {
                   <p className="mt-4 text-sm font-bold uppercase tracking-widest text-slate-500">
                     {channel.label}
                   </p>
-                  {channel.href ? (
-                    <a
-                      href={channel.href}
-                      className="mt-1 block font-semibold text-brand-950 transition hover:text-brand-600"
-                    >
-                      {channel.value}
-                    </a>
-                  ) : (
-                    <p className="mt-1 font-semibold text-brand-950">
-                      {channel.value}
-                    </p>
-                  )}
+                  <div className="mt-1 space-y-1">
+                    {channel.entries.map((entry) =>
+                      entry.href ? (
+                        <a
+                          key={entry.value}
+                          href={entry.href}
+                          className="block font-semibold text-brand-950 transition hover:text-brand-600"
+                        >
+                          {entry.value}
+                        </a>
+                      ) : (
+                        <p key={entry.value} className="font-semibold text-brand-950">
+                          {entry.value}
+                        </p>
+                      ),
+                    )}
+                  </div>
                 </div>
               ))}
             </address>

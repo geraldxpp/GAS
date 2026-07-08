@@ -17,8 +17,10 @@
  */
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { HardHat } from "lucide-react";
+
+import { siteConfig } from "@/lib/site";
 
 /** How long the curtain holds before sliding away (ms). */
 const HOLD_MS = 1600;
@@ -57,23 +59,20 @@ export default function Preloader() {
           className="fixed inset-0 z-[999] grid place-items-center bg-brand-950"
         >
           <div className="flex flex-col items-center gap-8">
-            {/* Pulsing wordmark (swap for the real logo asset later). */}
+            {/* Pulsing official wordmark on a white chip. */}
             <motion.div
-              animate={{ opacity: [0.65, 1, 0.65] }}
+              animate={{ opacity: [0.7, 1, 0.7] }}
               transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
-              className="flex items-center gap-3"
+              className="rounded-xl bg-white px-6 py-4"
             >
-              <span className="grid h-12 w-12 place-items-center rounded-md bg-accent-500 text-brand-950">
-                <HardHat size={26} strokeWidth={2.2} aria-hidden />
-              </span>
-              <span className="leading-tight">
-                <span className="block text-base font-extrabold uppercase tracking-[0.18em] text-white">
-                  Gas Contracting
-                </span>
-                <span className="block text-[11px] font-medium uppercase tracking-[0.3em] text-slate-300">
-                  Company Nigeria Ltd
-                </span>
-              </span>
+              <Image
+                src="/brand/logo.png"
+                alt={siteConfig.name}
+                width={521}
+                height={185}
+                priority
+                className="h-12 w-auto"
+              />
             </motion.div>
 
             {/* Thin amber progress bar timed to the curtain hold. */}

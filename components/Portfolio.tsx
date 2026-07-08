@@ -2,36 +2,34 @@
 
 /**
  * ─────────────────────────────────────────────────────────────────────────────
- *  PORTFOLIO COMPONENT & DATA STRUCTURE — Task C
+ *  PORTFOLIO COMPONENT & DATA — real executed projects
  * ─────────────────────────────────────────────────────────────────────────────
- *  A dynamic, filterable project grid.
+ *  Every entry in `portfolioProjects` is a REAL project from the official
+ *  company profile ("4 - Major Construction Projects Executed", section b:
+ *  projects executed by G.A.S. Contracting Company Ltd). Clients, years
+ *  and contract values are reproduced from that schedule.
  *
- *  ★ SWAPPING IN REAL PROJECT DATA (tomorrow):
- *    1. Replace the entries in `portfolioProjects` below — the UI maps
- *       over the array, so nothing else needs to change.
- *    2. Keep each object shaped like the `PortfolioProject` interface;
- *       TypeScript will flag any missing or misspelled field.
- *    3. Category filter buttons are DERIVED from the data — categories
- *       that appear in the array automatically appear as filters.
- *    4. When project photos are available, drop them in /public/projects/
- *       and follow the TODO inside <ProjectCard /> to switch the branded
- *       placeholder for a real <Image />.
+ *  Images are genuine site photography extracted from the company profile.
+ *  They are *representative* of each work type (roads, bridges, buildings,
+ *  water works) rather than certified photos of that exact contract — swap
+ *  any card's `image` if the client supplies project-specific photos.
  *
- *  This is a Client Component ("use client") because the category filter
- *  is interactive state. If you later fetch projects from a CMS, fetch in
- *  a Server Component parent and pass them down via the `projects` prop.
+ *  Category filter buttons are DERIVED from the data, so adding or
+ *  re-categorising projects updates the UI automatically.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
 import { useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  Banknote,
   Building2,
   CalendarDays,
-  ClipboardCheck,
   Landmark,
+  Layers,
   MapPin,
-  Truck,
+  Route,
   Waves,
   type LucideIcon,
 } from "lucide-react";
@@ -40,114 +38,212 @@ import {
  *  1. TYPES
  * ═══════════════════════════════════════════════════════════════════════════ */
 
-/** The four service lines — must mirror the Services grid on the Home page. */
 export type ProjectCategory =
-  | "Civil Engineering"
+  | "Roads & Bridges"
+  | "Buildings"
   | "Water Resources"
-  | "Project Management"
-  | "Procurement & Logistics";
+  | "Urban Infrastructure";
 
 export type ProjectStatus = "Completed" | "Ongoing";
 
-/** Shape of a single portfolio entry. Real client data must match this. */
+/** Shape of a single portfolio entry. */
 export interface PortfolioProject {
-  /** Unique, stable id — used as the React key (e.g. "daberam-dam"). */
+  /** Unique, stable id — used as the React key. */
   id: string;
   title: string;
   category: ProjectCategory;
   status: ProjectStatus;
-  /** Commissioning body or employer, e.g. "Federal Ministry of Water Resources". */
+  /** Commissioning body or employer, from the executed-projects schedule. */
   client: string;
-  /** Human-readable location, e.g. "Daberam, Katsina State". */
   location: string;
-  /** Display string — a year ("2023") or a range ("2022 – Present"). */
+  /** Display string — a year ("2023") or a range ("2022 – 2023"). */
   year: string;
+  /** Contract value as displayed, e.g. "₦4.6B" (from the schedule). */
+  value?: string;
   /** 1–2 sentence scope summary shown on the card (clamped to 3 lines). */
   summary: string;
-  /** Path under /public, e.g. "/projects/daberam-dam.jpg". */
+  /** Path under /public — representative site photography. */
   image: string;
-  /** Optional flag for future use (e.g. pinning to the Home page). */
+  /** Highlighted projects (largest / most strategic). */
   featured?: boolean;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
- *  2. MOCK DATA — ⚠️ PLACEHOLDERS ONLY. Replace with the client’s real
- *     project list. Every field below is illustrative, not factual.
+ *  2. PROJECT DATA — from the company profile's executed-projects schedule.
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 export const portfolioProjects: PortfolioProject[] = [
   {
-    id: "daberam-dam-rehabilitation",
-    title: "Daberam Dam Rehabilitation Project",
-    category: "Water Resources",
+    id: "tarzan-link-road",
+    title: "Construction of Tarzan Link Road to 33 & Bridge Works",
+    category: "Roads & Bridges",
     status: "Completed",
-    client: "Federal Ministry of Water Resources", // TODO: confirm
-    location: "Daberam, Katsina State",
+    client: "Anambra State Government",
+    location: "Anambra State",
     year: "2023",
+    value: "₦4.6B",
     summary:
-      "Comprehensive rehabilitation of the Daberam Dam — embankment reinforcement, spillway remediation and reservoir dredging to restore storage capacity and downstream irrigation supply.",
-    image: "/projects/daberam-dam.jpg",
+      "Major road corridor and associated bridge works — the company’s largest single engagement to date, delivered for the Anambra State Government.",
+    image: "/projects/tarzan-link-road.jpg",
     featured: true,
   },
   {
-    id: "kado-district-roads",
-    title: "Kado District Road Network & Drainage",
-    category: "Civil Engineering",
-    status: "Ongoing",
-    client: "Federal Capital Development Authority", // TODO: confirm
-    location: "Kado, Abuja FCT",
-    year: "2024 – Present",
+    id: "nnewi-bank-road",
+    title: "Reconstruction of Bank Road – St Mary’s Catholic Church Road",
+    category: "Roads & Bridges",
+    status: "Completed",
+    client: "Anambra State Government (JV)",
+    location: "Uruagu Nnewi, Anambra State",
+    year: "2023",
+    value: "₦2.1B",
     summary:
-      "Construction of asphalt-surfaced access roads with integrated stormwater drainage, kerbs and street furniture across the Kado district corridor.",
-    image: "/projects/kado-roads.jpg",
+      "Full reconstruction of the Bank Road – St Mary’s Catholic Church Road corridor in Uruagu Nnewi, executed as a joint venture.",
+    image: "/projects/nnewi-bank-road.jpg",
   },
   {
-    id: "river-dredging-flood-control",
-    title: "River Channel Dredging & Flood Control Works",
+    id: "wellcarlton-carpark",
+    title: "Construction of Car Park, Wellcarlton Hotels",
+    category: "Buildings",
+    status: "Completed",
+    client: "Wellcarlton Hotels & Apartments",
+    location: "Abuja, FCT",
+    year: "2020",
+    value: "₦82M",
+    summary:
+      "Design and construction of dedicated parking infrastructure for the Wellcarlton Hotels and Apartments development.",
+    image: "/projects/wellcarlton-carpark.jpg",
+  },
+  {
+    id: "sebore-tola-road",
+    title: "Reconstruction of Sebore–Tola–Biyeri Road (Phase I)",
+    category: "Roads & Bridges",
+    status: "Completed",
+    client: "Adamawa State Government",
+    location: "Adamawa State",
+    year: "2017",
+    value: "₦1.71B",
+    summary:
+      "Phase I reconstruction of the Sebore–Tola–Biyeri rural road corridor, restoring all-season access for surrounding communities.",
+    image: "/projects/sebore-tola-road.jpg",
+  },
+  {
+    id: "daberan-dam",
+    title: "Rehabilitation of Daberan Dam",
     category: "Water Resources",
     status: "Completed",
-    client: "State Ministry of Environment", // TODO: confirm
-    location: "Placeholder State", // TODO: real location
-    year: "2022",
+    client: "Katsina State Government",
+    location: "Daura LGA, Katsina State",
+    year: "2017",
+    value: "₦248.5M",
     summary:
-      "Mechanical dredging of silted river channels and construction of embankment protection works to safeguard riverside communities from seasonal flooding.",
-    image: "/projects/river-dredging.jpg",
+      "Rehabilitation of the Daberan Dam in Daura Local Government Area — restoring embankment integrity and reservoir function.",
+    image: "/projects/daberan-dam.jpg",
+    featured: true,
   },
   {
-    id: "rural-water-supply-scheme",
-    title: "Rural Water Supply & Reticulation Scheme",
-    category: "Water Resources",
+    id: "garki-infrastructure",
+    title: "Engineering Infrastructure, Ngwa/Umudioka Street",
+    category: "Urban Infrastructure",
     status: "Completed",
-    client: "State Water Board", // TODO: confirm
-    location: "Placeholder LGA", // TODO: real location
-    year: "2021",
+    client: "FCT Administration",
+    location: "Garki II, Abuja FCT",
+    year: "2015",
+    value: "₦790M",
     summary:
-      "Borehole development, elevated storage and pipeline reticulation delivering potable water to underserved rural communities.",
-    image: "/projects/water-supply.jpg",
+      "Provision of complete engineering infrastructure — roads, drainage and services — to Ngwa/Umudioka Street in Garki II.",
+    image: "/projects/garki-infrastructure.jpg",
   },
   {
-    id: "infrastructure-pmo-support",
-    title: "Infrastructure Programme Management Support",
-    category: "Project Management",
-    status: "Ongoing",
-    client: "Federal Government Agency", // TODO: confirm
-    location: "Abuja FCT",
-    year: "2023 – Present",
-    summary:
-      "Embedded programme-management office support — planning, cost control, progress reporting and contractor supervision across a multi-site infrastructure portfolio.",
-    image: "/projects/pmo-support.jpg",
-  },
-  {
-    id: "heavy-equipment-procurement",
-    title: "Heavy Equipment Procurement & Delivery",
-    category: "Procurement & Logistics",
+    id: "efcc-office-infrastructure",
+    title: "Road, Water & Electricity — EFCC Permanent Office",
+    category: "Urban Infrastructure",
     status: "Completed",
-    client: "Private Sector Client", // TODO: confirm
-    location: "Nationwide",
-    year: "2022",
+    client: "FCT Administration",
+    location: "Institutional Area Phase III, Abuja FCT",
+    year: "2015",
+    value: "₦519M",
     summary:
-      "End-to-end sourcing, importation, customs clearance and nationwide delivery of heavy construction equipment and critical spares.",
-    image: "/projects/equipment-procurement.jpg",
+      "Provision of access roads, water supply and electrical infrastructure to the EFCC permanent office site in the Institutional Area of the Federal Capital City.",
+    image: "/projects/efcc-office-infrastructure.jpg",
+  },
+  {
+    id: "kudnawi-bridge",
+    title: "Construction of Kudnawi Bridge",
+    category: "Roads & Bridges",
+    status: "Completed",
+    client: "Nasarawa State Government",
+    location: "Mararaba, Nasarawa State",
+    year: "2013",
+    value: "₦300.6M",
+    summary:
+      "Construction of the Kudnawi Bridge at Mararaba — substructure, deck and approaches — for the Nasarawa State Government.",
+    image: "/projects/kudnawi-bridge.jpg",
+  },
+  {
+    id: "asaba-runway",
+    title: "Runway Obstacle-Free Zone, Asaba International Airport",
+    category: "Urban Infrastructure",
+    status: "Completed",
+    client: "Levant Construction Ltd.",
+    location: "Asaba, Delta State",
+    year: "2013",
+    value: "₦448M",
+    summary:
+      "Provision of the obstacle-free zone for the runway at Asaba International Airport — large-scale earthworks executed to aviation standards.",
+    image: "/projects/asaba-runway.jpg",
+  },
+  {
+    id: "gbaregolor-road",
+    title: "Gbaregolor–Ogriagbene & Ogriagbene–Torugbene Road",
+    category: "Roads & Bridges",
+    status: "Completed",
+    client: "Setraco Nigeria Ltd.",
+    location: "Delta State",
+    year: "2013",
+    value: "₦254.3M",
+    summary:
+      "Road construction through riverine terrain connecting Gbaregolor, Ogriagbene and Torugbene communities in Delta State.",
+    image: "/projects/gbaregolor-road.jpg",
+  },
+  {
+    id: "ashaka-aboh-road",
+    title: "Construction of Road at Ashaka–Aboh",
+    category: "Roads & Bridges",
+    status: "Completed",
+    client: "Setraco Nigeria Ltd.",
+    location: "Delta State",
+    year: "2013",
+    value: "₦105.1M",
+    summary:
+      "Construction of the Ashaka–Aboh road in Delta State, delivered as a specialist subcontractor to Setraco Nigeria Ltd.",
+    image: "/projects/ashaka-aboh-road.jpg",
+  },
+  {
+    id: "gwarimpa-flats",
+    title: "Renovation of Three Blocks of Flats",
+    category: "Buildings",
+    status: "Completed",
+    client: "Kano State Government",
+    location: "Gwarimpa, Abuja FCT",
+    year: "2012",
+    value: "₦61.7M",
+    summary:
+      "Comprehensive renovation of three residential blocks in Gwarimpa for the Kano State Government.",
+    image: "/projects/gwarimpa-flats.jpg",
+  },
+  {
+    id: "jos-hostel",
+    title: "Construction of En-Suite Student Hostel",
+    category: "Buildings",
+    status: "Completed",
+    client: "Federal Ministry of Police Affairs",
+    location: "Jos, Plateau State",
+    year: "2011",
+    value: "₦260M",
+    summary:
+      "Turnkey construction of an en-suite student hostel in Jos for the Federal Ministry of Police Affairs.",
+    image: "/projects/jos-hostel.jpg",
+    featured: true,
   },
 ];
 
@@ -155,12 +251,12 @@ export const portfolioProjects: PortfolioProject[] = [
  *  3. PRESENTATION HELPERS
  * ═══════════════════════════════════════════════════════════════════════════ */
 
-/** Icon shown on each card’s placeholder media area, keyed by category. */
+/** Small icon rendered beside each card’s category label. */
 const categoryIcons: Record<ProjectCategory, LucideIcon> = {
-  "Civil Engineering": Building2,
+  "Roads & Bridges": Route,
+  Buildings: Building2,
   "Water Resources": Waves,
-  "Project Management": ClipboardCheck,
-  "Procurement & Logistics": Truck,
+  "Urban Infrastructure": Layers,
 };
 
 /** Status badge colour treatments. */
@@ -170,8 +266,8 @@ const statusStyles: Record<ProjectStatus, string> = {
 };
 
 /**
- * Filter options are derived from the data itself, so tomorrow’s real
- * project list automatically produces the right set of filter buttons.
+ * Filter options are derived from the data itself, so edits to the
+ * project list automatically produce the right set of filter buttons.
  */
 const filterOptions: Array<ProjectCategory | "All"> = [
   "All",
@@ -199,19 +295,19 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
       transition={{ duration: 0.3, ease: "easeOut" }}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:shadow-xl"
     >
-      {/* ── Media area ─────────────────────────────────────────────────
-          Branded CSS placeholder until real photography arrives.
-          TODO: swap the inner <div> for
-            <Image src={project.image} alt={project.title} fill
-                   className="object-cover" />
-          (remember to keep the parent `relative`). */}
-      <div className="relative grid aspect-[16/10] shrink-0 place-items-center overflow-hidden bg-gradient-to-br from-brand-800 to-brand-950">
-        <div aria-hidden className="absolute inset-0 bg-blueprint-grid" />
-        <CategoryIcon
-          size={56}
-          strokeWidth={1.4}
-          className="relative text-white/20 transition duration-300 group-hover:scale-110 group-hover:text-accent-400/40"
+      {/* ── Media — real site photography from the company profile ────── */}
+      <div className="relative aspect-[16/10] shrink-0 overflow-hidden bg-brand-950">
+        <Image
+          src={project.image}
+          alt={project.title}
+          fill
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          className="object-cover transition duration-500 group-hover:scale-105"
+        />
+        {/* Subtle bottom gradient keeps the badge legible on busy photos. */}
+        <div
           aria-hidden
+          className="absolute inset-0 bg-gradient-to-t from-brand-950/40 via-transparent to-transparent"
         />
 
         {/* Status badge — top-left of the media area. */}
@@ -224,7 +320,8 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
 
       {/* ── Card body ──────────────────────────────────────────────────── */}
       <div className="flex flex-1 flex-col p-6">
-        <p className="text-xs font-bold uppercase tracking-widest text-accent-600">
+        <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-accent-600">
+          <CategoryIcon size={14} aria-hidden />
           {project.category}
         </p>
 
@@ -246,6 +343,12 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
           <li className="flex items-center gap-2">
             <CalendarDays size={15} className="shrink-0 text-brand-400" aria-hidden />
             {project.year}
+            {project.value && (
+              <>
+                <Banknote size={15} className="ml-3 shrink-0 text-brand-400" aria-hidden />
+                {project.value}
+              </>
+            )}
           </li>
           <li className="flex items-center gap-2">
             <Landmark size={15} className="shrink-0 text-brand-400" aria-hidden />
@@ -264,7 +367,7 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
 type PortfolioProps = {
   /**
    * Optional injection point: pass a server-fetched list (e.g. from a
-   * CMS) to override the local mock data without editing this file.
+   * CMS) to override the local data without editing this file.
    */
   projects?: PortfolioProject[];
 };
@@ -318,7 +421,7 @@ export default function Portfolio({
         </AnimatePresence>
       </div>
 
-      {/* ── Empty state — future-proofing for sparse real data ────────── */}
+      {/* ── Empty state ────────────────────────────────────────────────── */}
       {visibleProjects.length === 0 && (
         <p className="mt-12 rounded-xl border border-dashed border-slate-300 p-12 text-center text-slate-500">
           No projects in this category yet. Check back soon.

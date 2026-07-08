@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, HardHat } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 import FadeIn from "@/components/motion/FadeIn";
 import SectionHeading from "@/components/shared/SectionHeading";
@@ -8,18 +9,21 @@ import SectionHeading from "@/components/shared/SectionHeading";
  * ─────────────────────────────────────────────────────────────────────────────
  *  <AboutSummary /> — brief company introduction on the Home page
  * ─────────────────────────────────────────────────────────────────────────────
- *  Two-column layout: narrative + differentiators on the left, visual on
- *  the right. The visual is currently a branded CSS placeholder — swap it
- *  for a real site photograph via next/image (see TODO in the markup).
+ *  Two-column layout: narrative + differentiators on the left, real site
+ *  photography from the company profile on the right.
+ *
+ *  All facts below come from official documents in the company profile:
+ *  CAC incorporation (RC 688521, 2007), equipment schedule (100+ owned
+ *  units, one-week mobilisation) and compliance certificates (FIRS tax
+ *  clearance, PENCOM, ITF, NSITF, BPP registration).
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-/** Credibility bullet points. TODO: verify certifications with the client. */
 const differentiators = [
-  "Experienced, professionally certified engineering leadership",
-  "Rigorous HSE culture on every site — safety is non-negotiable",
-  "Proven delivery for federal, state and private sector clients",
-  "Modern heavy-equipment capability for demanding scopes of work",
+  "Incorporated in 2007 (RC 688521) — nearly two decades of delivery",
+  "Owned fleet of 100+ plant & equipment units, mobilised within one week",
+  "Roads, bridges, dams and buildings for federal, state and private clients",
+  "Fully compliant — FIRS, PENCOM, ITF, NSITF and BPP registered",
 ];
 
 export default function AboutSummary() {
@@ -35,7 +39,7 @@ export default function AboutSummary() {
             eyebrow="Who We Are"
             id="about-summary-heading"
             title="A Trusted Partner for Critical Infrastructure"
-            description="Gas Contracting Company Nigeria Limited exists to deliver sustainable, high-quality infrastructure and engineering solutions that drive economic growth and community development across Nigeria."
+            description="Gas Contracting Company Limited exists to deliver sustainable, high-quality infrastructure and engineering solutions that drive economic growth and community development across Nigeria."
           />
 
           {/* Differentiator checklist. */}
@@ -61,30 +65,22 @@ export default function AboutSummary() {
           </Link>
         </FadeIn>
 
-        {/* ── Right: visual ────────────────────────────────────────────── */}
+        {/* ── Right: real site photography from the company profile ────── */}
         <FadeIn delay={0.15}>
           <figure className="relative">
-            {/*
-              TODO: replace this branded placeholder with real photography:
-              <Image src="/images/about-team.jpg" alt="Engineers reviewing
-              drawings on site" width={960} height={720}
-              className="rounded-2xl object-cover" />
-            */}
-            <div
-              className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-brand-800 to-brand-950"
-              role="img"
-              aria-label="Placeholder graphic representing engineering works"
-            >
-              <div aria-hidden className="absolute inset-0 bg-blueprint-grid" />
-              <HardHat size={120} className="relative text-white/15" aria-hidden />
-            </div>
+            <Image
+              src="/images/tower-crane.jpg"
+              alt="Tower crane erecting bridge parapets on a company project site"
+              width={960}
+              height={720}
+              className="aspect-[4/3] w-full rounded-2xl object-cover"
+            />
 
-            {/* Floating stat card — anchors the visual with a proof point. */}
-            {/* TODO: replace the figure with the company’s real track record. */}
+            {/* Floating badge — incorporation year from the CAC certificate. */}
             <figcaption className="absolute -bottom-8 left-6 max-w-[230px] rounded-xl bg-accent-500 p-6 shadow-xl">
-              <p className="text-4xl font-extrabold text-brand-950">12+</p>
+              <p className="text-4xl font-extrabold text-brand-950">2007</p>
               <p className="mt-1 text-sm font-semibold leading-snug text-brand-900">
-                Years of combined engineering expertise
+                Incorporated and delivering in Nigeria ever since
               </p>
             </figcaption>
           </figure>

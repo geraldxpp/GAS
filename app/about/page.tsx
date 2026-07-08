@@ -9,7 +9,7 @@ import About from "@/components/About";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about Gas Contracting Company Nigeria Limited — our mission, vision and commitment to precision engineering, integrity and safety.",
+    "Learn about Gas Contracting Company Limited — our mission, vision and commitment to precision engineering, integrity and safety since 2007.",
 };
 
 export default function AboutPage() {

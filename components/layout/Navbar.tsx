@@ -18,8 +18,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { HardHat, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 import { navLinks, siteConfig } from "@/lib/site";
 import Magnetic from "@/components/motion/Magnetic";
@@ -51,22 +52,24 @@ export default function Navbar() {
       }`}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
-        {/* ── Logo / wordmark ─────────────────────────────────────────── */}
+        {/* ── Logo ────────────────────────────────────────────────────────
+            The official GAS wordmark (extracted from the company profile)
+            is blue-on-white, so it sits in a white chip for guaranteed
+            contrast against the navy header. */}
         <Link
           href="/"
           aria-label={`${siteConfig.name} — home`}
-          className="flex items-center gap-3"
+          className="flex items-center"
         >
-          <span className="grid h-10 w-10 place-items-center rounded-md bg-accent-500 text-brand-950">
-            <HardHat size={22} strokeWidth={2.2} aria-hidden />
-          </span>
-          <span className="leading-tight">
-            <span className="block text-sm font-extrabold uppercase tracking-[0.18em] text-white">
-              Gas Contracting
-            </span>
-            <span className="block text-[10px] font-medium uppercase tracking-[0.3em] text-slate-300">
-              Company Nigeria Ltd
-            </span>
+          <span className="rounded-lg bg-white px-3 py-1.5 shadow-sm">
+            <Image
+              src="/brand/logo.png"
+              alt={siteConfig.name}
+              width={521}
+              height={185}
+              priority
+              className="h-8 w-auto"
+            />
           </span>
         </Link>
 
