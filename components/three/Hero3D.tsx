@@ -12,9 +12,10 @@
  *       lightweight branded placeholder.
  *    3. Capability detection happens HERE and is passed down:
  *         animated    ← !prefers-reduced-motion
- *         interactive ← fine pointer (mouse/trackpad) only.
- *       On touch devices the scene auto-rotates instead of accepting
- *       drags, so it can never hijack page scrolling.
+ *         interactive ← fine pointer (mouse/trackpad).
+ *       Rotation works on ALL devices; `interactive: false` (touch)
+ *       renders the scene smaller and disables mobile-GPU-unsafe
+ *       effects (shadow maps, contact shadows, particles).
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
@@ -44,8 +45,9 @@ const ConstructionScene = dynamic(() => import("./ConstructionScene"), {
 export default function Hero3D() {
   const prefersReducedMotion = useReducedMotion();
 
-  // Drag controls only make sense for mouse/trackpad users. Detected in
-  // an effect (not render) to keep server and client HTML identical.
+  // Fine pointer → full-fidelity scene (shadows, particles, 100% scale).
+  // Coarse pointer (touch) → lighter, mobile-GPU-safe variant.
+  // Detected in an effect (not render) to keep server/client HTML identical.
   const [interactive, setInteractive] = useState(false);
   useEffect(() => {
     setInteractive(window.matchMedia("(pointer: fine)").matches);
@@ -62,14 +64,13 @@ export default function Hero3D() {
         interactive={interactive}
       />
 
-      {/* Interaction hint — only shown when dragging is actually enabled.
+      {/* Interaction hint — dragging works on every device (touch drags
+          horizontally to rotate; vertical swipes still scroll the page).
           pointer-events-none so it never blocks the drag itself. */}
-      {interactive && (
-        <p className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-slate-300 backdrop-blur">
-          <Rotate3d size={14} className="text-accent-400" aria-hidden />
-          Drag to explore the site
-        </p>
-      )}
+      <p className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-slate-300 backdrop-blur">
+        <Rotate3d size={14} className="text-accent-400" aria-hidden />
+        Drag to explore the site
+      </p>
     </div>
   );
 }

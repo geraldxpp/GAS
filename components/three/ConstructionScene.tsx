@@ -19,14 +19,15 @@
  *  can be re-coloured entirely from the COLORS map below.
  *
  *  Interaction & accessibility:
- *    • `interactive` (desktop / fine pointers): OrbitControls — drag to
- *      rotate, gentle auto-rotate; zoom/pan disabled so the mouse wheel
- *      still scrolls the page.
- *    • NON-interactive (touch devices): OrbitControls is not mounted at
- *      all — the scene turntables itself in useFrame and the canvas
- *      keeps the browser’s default touch-action, so a finger landing on
- *      it scrolls the page normally. (Never use `touch-action: none`
- *      here — it *causes* mobile scroll-hijacking, it doesn’t fix it.)
+ *    • OrbitControls on ALL devices: drag (or touch-drag) to rotate, with
+ *      gentle auto-rotate; zoom/pan disabled so wheel scrolling works.
+ *    • Mobile scroll safety: <TouchScrollFix /> forces `touch-action:
+ *      pan-y` on the canvas — VERTICAL swipes scroll the page natively
+ *      while HORIZONTAL drags rotate the model. (Never `touch-action:
+ *      none` — that *causes* scroll-hijacking, it doesn’t fix it.)
+ *    • Mobile GPU safety: shadow mapping, contact shadows and the dust
+ *      particles are desktop-only (`interactive`) — these passes cause
+ *      flicker/black-artifact glitches on some mobile GPUs.
  *    • `prefers-reduced-motion` freezes all animation and auto-rotation.
  *
  *  NOTE: import this only through <Hero3D /> (next/dynamic, ssr: false) —
@@ -34,10 +35,30 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-import { useMemo, useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { useEffect, useMemo, useRef } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, OrbitControls, Sparkles } from "@react-three/drei";
 import { Quaternion, Vector3, type Group } from "three";
+
+/**
+ * Forces `touch-action: pan-y` on the WebGL canvas and its event-root
+ * wrapper AFTER OrbitControls mounts (the controls set `none`, which
+ * would swallow page scrolling on touch screens). With pan-y the browser
+ * keeps vertical swipes for scrolling; horizontal drags rotate the scene.
+ */
+function TouchScrollFix() {
+  const gl = useThree((state) => state.gl);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      gl.domElement.style.touchAction = "pan-y";
+      if (gl.domElement.parentElement) {
+        gl.domElement.parentElement.style.touchAction = "pan-y";
+      }
+    });
+    return () => cancelAnimationFrame(id);
+  }, [gl]);
+  return null;
+}
 
 /* ═══════════════════════════════════════════════════════════════════════════
  *  Brand palette — mirrors the Tailwind tokens in app/globals.css.
@@ -329,20 +350,16 @@ function Site({
   animated: boolean;
   interactive: boolean;
 }) {
-  const siteRef = useRef<Group>(null);
-
-  // Touch devices have no OrbitControls, so the diorama spins itself.
-  useFrame((_, delta) => {
-    if (!interactive && animated && siteRef.current) {
-      siteRef.current.rotation.y += delta * 0.12;
-    }
-  });
+  /* Fit-to-canvas: on narrow canvases (phones, but also skinny desktop
+     windows) render the diorama 25% smaller so neither the crane apex
+     (top edge) nor the slewing jib (side edges) can ever clip the canvas
+     bounds while rotating. Driven by actual canvas width — not pointer
+     type — so it is correct on every device shape. */
+  const canvasWidth = useThree((state) => state.size.width);
+  const scale = canvasWidth < 480 ? 0.75 : 1;
 
   return (
-    /* Non-interactive (mobile) canvases are short and NARROW — render the
-       diorama 25% smaller so neither the crane apex (top edge) nor the
-       slewing jib (side edges) can ever clip the canvas bounds. */
-    <group ref={siteRef} position={[0, -1.2, 0]} scale={interactive ? 1 : 0.75}>
+    <group position={[0, -1.2, 0]} scale={scale}>
       {/*
         Floating platform — the diorama’s "ground".
         Circular on purpose: a disc has a constant silhouette while the
@@ -379,25 +396,31 @@ function Site({
       <Cone position={[-1.1, 0.17, 3.0]} />
       <Barrier position={[-3.0, 0, 1.6]} rotation={[0, 0.45, 0]} />
 
-      {/* Faint amber "site dust" drifting through the air */}
-      <Sparkles
-        count={38}
-        scale={[7, 4, 7]}
-        position={[0, 2, 0]}
-        size={1.6}
-        speed={animated ? 0.28 : 0}
-        opacity={0.35}
-        color={COLORS.amber}
-      />
+      {/* Faint amber "site dust" — DESKTOP ONLY: point sprites render as
+          black flickering squares on some mobile GPUs. */}
+      {interactive && (
+        <Sparkles
+          count={38}
+          scale={[7, 4, 7]}
+          position={[0, 2, 0]}
+          size={1.6}
+          speed={animated ? 0.28 : 0}
+          opacity={0.35}
+          color={COLORS.amber}
+        />
+      )}
 
-      {/* Soft shadow blob below the platform grounds it in the hero */}
-      <ContactShadows
-        position={[0, -0.42, 0]}
-        scale={15}
-        blur={2.6}
-        far={4.5}
-        opacity={0.55}
-      />
+      {/* Soft shadow blob below the platform — DESKTOP ONLY: its per-frame
+          depth pass can flicker on mobile GPUs. */}
+      {interactive && (
+        <ContactShadows
+          position={[0, -0.42, 0]}
+          scale={15}
+          blur={2.6}
+          far={4.5}
+          opacity={0.55}
+        />
+      )}
     </group>
   );
 }
@@ -405,8 +428,10 @@ function Site({
 /**
  * Default export — the full canvas.
  *   `animated`    — false when the visitor prefers reduced motion.
- *   `interactive` — false on touch devices (no drag controls; the scene
- *                   self-rotates and never captures scroll gestures).
+ *   `interactive` — false on touch devices: renders the scene smaller,
+ *                   with mobile-GPU-unsafe effects (shadow maps, contact
+ *                   shadows, particles) switched off. Rotation stays
+ *                   ENABLED everywhere.
  * Both are decided by the <Hero3D /> wrapper so this module stays
  * purely presentational.
  */
@@ -419,15 +444,15 @@ export default function ConstructionScene({
 }) {
   return (
     <Canvas
-      shadows
+      // Shadow mapping is a desktop luxury — a flicker source on mobile.
+      shadows={interactive}
       // Cap device-pixel-ratio: crisp but GPU-friendly; a touch lower
       // on mobile to protect battery and keep 60fps on mid-range phones.
       dpr={interactive ? [1, 1.75] : [1, 1.4]}
       camera={{ position: [9.5, 6, 10.5], fov: 32 }}
       gl={{ alpha: true, antialias: true }} // transparent → navy hero shows through
-      // Without OrbitControls the camera needs its aim set manually.
       onCreated={({ camera }) => camera.lookAt(0, 0.6, 0)}
-      className={interactive ? "cursor-grab active:cursor-grabbing" : undefined}
+      className="cursor-grab active:cursor-grabbing"
     >
       {/* Lighting: warm key, cool brand-blue rim, soft ambient fill. */}
       <ambientLight intensity={0.55} />
@@ -442,19 +467,21 @@ export default function ConstructionScene({
 
       <Site animated={animated} interactive={interactive} />
 
-      {/* Drag-to-rotate — desktop only. On touch devices the controls are
-          never mounted, so the canvas cannot steal scroll gestures. */}
-      {interactive && (
-        <OrbitControls
-          target={[0, 0.6, 0]}
-          enableZoom={false}
-          enablePan={false}
-          autoRotate={animated}
-          autoRotateSpeed={0.6}
-          minPolarAngle={Math.PI / 4}
-          maxPolarAngle={Math.PI / 2.15}
-        />
-      )}
+      {/* Drag/touch-drag to rotate on every device. Zoom & pan stay off
+          so wheel scrolling is never captured. */}
+      <OrbitControls
+        target={[0, 0.6, 0]}
+        enableZoom={false}
+        enablePan={false}
+        autoRotate={animated}
+        autoRotateSpeed={0.6}
+        minPolarAngle={Math.PI / 4}
+        maxPolarAngle={Math.PI / 2.15}
+      />
+
+      {/* Mounted AFTER the controls so its touch-action override wins —
+          restores native vertical-swipe scrolling on touch screens. */}
+      <TouchScrollFix />
     </Canvas>
   );
 }

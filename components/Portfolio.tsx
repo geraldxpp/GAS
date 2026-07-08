@@ -55,7 +55,8 @@ export interface PortfolioProject {
   status: ProjectStatus;
   /** Commissioning body or employer, from the executed-projects schedule. */
   client: string;
-  location: string;
+  /** Omit when the exact location is unconfirmed — the card hides the row. */
+  location?: string;
   /** Display string — a year ("2023") or a range ("2022 – 2023"). */
   year: string;
   /** Contract value as displayed, e.g. "₦4.6B" (from the schedule). */
@@ -106,7 +107,7 @@ export const portfolioProjects: PortfolioProject[] = [
     category: "Buildings",
     status: "Completed",
     client: "Wellcarlton Hotels & Apartments",
-    location: "Abuja, FCT",
+    /* location intentionally omitted — not stated in the project schedule. */
     year: "2020",
     value: "₦82M",
     summary:
@@ -336,10 +337,12 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
 
         {/* Meta block pinned to the card’s bottom edge. */}
         <ul className="mt-auto space-y-2 pt-5 text-sm text-slate-500">
-          <li className="flex items-center gap-2">
-            <MapPin size={15} className="shrink-0 text-brand-400" aria-hidden />
-            {project.location}
-          </li>
+          {project.location && (
+            <li className="flex items-center gap-2">
+              <MapPin size={15} className="shrink-0 text-brand-400" aria-hidden />
+              {project.location}
+            </li>
+          )}
           <li className="flex items-center gap-2">
             <CalendarDays size={15} className="shrink-0 text-brand-400" aria-hidden />
             {project.year}
