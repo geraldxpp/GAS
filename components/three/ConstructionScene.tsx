@@ -37,8 +37,20 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { ContactShadows, OrbitControls, Sparkles } from "@react-three/drei";
-import { Quaternion, Vector3, type Group } from "three";
+import {
+  ContactShadows,
+  Environment,
+  Lightformer,
+  OrbitControls,
+  Sparkles,
+} from "@react-three/drei";
+import { Bloom, EffectComposer, N8AO } from "@react-three/postprocessing";
+import {
+  Quaternion,
+  Vector3,
+  type Group,
+  type MeshStandardMaterial,
+} from "three";
 
 /**
  * Forces `touch-action: pan-y` on the WebGL canvas and its event-root
@@ -130,6 +142,7 @@ function TowerCrane({
 }: Transform & { animated: boolean }) {
   const slewRef = useRef<Group>(null);
   const trolleyRef = useRef<Group>(null);
+  const beaconRef = useRef<MeshStandardMaterial>(null);
 
   useFrame(({ clock }) => {
     if (!animated) return;
@@ -139,6 +152,9 @@ function TowerCrane({
     // Trolley glides between 1.0 and 2.3 units along the jib.
     if (trolleyRef.current)
       trolleyRef.current.position.x = 1.65 + Math.sin(t * 0.3) * 0.65;
+    // Aviation beacon pulse — >1 intensities bloom on desktop.
+    if (beaconRef.current)
+      beaconRef.current.emissiveIntensity = 2.6 + Math.sin(t * 2.4) * 2.2;
   });
 
   const mastTop = 0.3 + 6 * 0.56; // foundation + six mast segments
@@ -151,11 +167,16 @@ function TowerCrane({
         <meshStandardMaterial color={COLORS.concrete} roughness={0.9} />
       </mesh>
 
-      {/* Mast — six stacked segments with small gaps for a lattice feel */}
+      {/* Mast — six stacked segments with small gaps for a lattice feel.
+          Slightly metallic "painted steel" so the environment map reads. */}
       {Array.from({ length: 6 }, (_, i) => (
         <mesh key={i} position={[0, 0.55 + i * 0.56, 0]} castShadow>
           <boxGeometry args={[0.34, 0.5, 0.34]} />
-          <meshStandardMaterial color={COLORS.amber} roughness={0.5} />
+          <meshStandardMaterial
+            color={COLORS.amber}
+            roughness={0.35}
+            metalness={0.25}
+          />
         </mesh>
       ))}
 
@@ -187,6 +208,19 @@ function TowerCrane({
         <mesh position={[0, 0.78, 0]} castShadow>
           <coneGeometry args={[0.16, 0.8, 4]} />
           <meshStandardMaterial color={COLORS.amber} roughness={0.5} />
+        </mesh>
+
+        {/* Pulsing red aviation beacon — emissiveIntensity is animated in
+            useFrame; values above 1 pick up Bloom on desktop. */}
+        <mesh position={[0, 1.24, 0]}>
+          <sphereGeometry args={[0.055, 12, 12]} />
+          <meshStandardMaterial
+            ref={beaconRef}
+            color="#ff3b30"
+            emissive="#ff3b30"
+            emissiveIntensity={2.6}
+            toneMapped={false}
+          />
         </mesh>
         <Strut from={[0, 1.15, 0]} to={[2.3, 0.38, 0]} radius={0.015} />
         <Strut from={[0, 1.15, 0]} to={[-1.5, 0.38, 0]} radius={0.015} />
@@ -257,16 +291,17 @@ function Building(props: Transform) {
         ),
       )}
 
-      {/* Glazing on the two completed lower floors */}
+      {/* Glazing on the two completed lower floors — high metalness makes
+          the environment map reflect like real curtain-wall glass. */}
       {[0, 1].map((k) => (
         <mesh key={k} position={[0, slabY(k) + STORY / 2, 0]}>
           <boxGeometry args={[2.06, STORY - 0.16, 1.56]} />
           <meshStandardMaterial
             color={COLORS.glass}
             transparent
-            opacity={0.18}
-            roughness={0.15}
-            metalness={0.2}
+            opacity={0.28}
+            roughness={0.08}
+            metalness={0.85}
           />
         </mesh>
       ))}
@@ -450,22 +485,83 @@ export default function ConstructionScene({
       // on mobile to protect battery and keep 60fps on mid-range phones.
       dpr={interactive ? [1, 1.75] : [1, 1.4]}
       camera={{ position: [9.5, 6, 10.5], fov: 32 }}
-      gl={{ alpha: true, antialias: true }} // transparent → navy hero shows through
+      // transparent → navy hero shows through; high-performance hints the
+      // browser to pick the discrete GPU on dual-GPU machines.
+      gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
       onCreated={({ camera }) => camera.lookAt(0, 0.6, 0)}
       className="cursor-grab active:cursor-grabbing"
     >
-      {/* Lighting: warm key, cool brand-blue rim, soft ambient fill. */}
-      <ambientLight intensity={0.55} />
+      {/*
+        Image-based lighting — a tiny procedural "studio" built from
+        Lightformers (no HDRI download). Rendered ONCE to a small env map
+        (frames={1}), then essentially free every frame, yet it gives all
+        PBR materials realistic reflections and soft colour bounce.
+      */}
+      <Environment resolution={interactive ? 128 : 64} frames={1}>
+        {/* Warm key panel — main "sun" reflection */}
+        <Lightformer
+          form="rect"
+          intensity={2.4}
+          color="#fff5e6"
+          position={[5, 7, 4]}
+          scale={[7, 4, 1]}
+          target={[0, 0, 0]}
+        />
+        {/* Cool brand-blue rim from behind */}
+        <Lightformer
+          form="rect"
+          intensity={1.4}
+          color="#6ea8ff"
+          position={[-7, 4, -6]}
+          scale={[6, 3, 1]}
+          target={[0, 0, 0]}
+        />
+        {/* Soft overhead skylight */}
+        <Lightformer
+          form="circle"
+          intensity={1.2}
+          color="#dfeaff"
+          position={[0, 9, 0]}
+          scale={6}
+          target={[0, 0, 0]}
+        />
+        {/* Faint amber ground bounce — ties into the brand accent */}
+        <Lightformer
+          form="circle"
+          intensity={0.5}
+          color="#f59e0b"
+          position={[0, -4, 2]}
+          scale={7}
+          target={[0, 2, 0]}
+        />
+      </Environment>
+
+      {/* Direct lights: shadow-casting key + low ambient floor (the
+          environment map now provides most of the fill). */}
+      <ambientLight intensity={0.25} />
       <directionalLight
         position={[6, 10, 6]}
-        intensity={1.5}
+        intensity={1.3}
         castShadow
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
       />
-      <directionalLight position={[-6, 4, -8]} intensity={0.6} color="#3f75b0" />
 
       <Site animated={animated} interactive={interactive} />
+
+      {/*
+        DESKTOP-ONLY post-processing (mobile GPUs skip the whole composer):
+          • N8AO — screen-space ambient occlusion; grounds every column,
+            slab and pipe with contact shading. halfRes ≈ 2-4× cheaper.
+          • Bloom — only picks up HDR emissives (threshold 1), i.e. the
+            crane's pulsing beacon. mipmapBlur keeps it soft and cheap.
+      */}
+      {interactive && (
+        <EffectComposer multisampling={4}>
+          <N8AO halfRes aoRadius={1} distanceFalloff={1} intensity={2.2} />
+          <Bloom mipmapBlur intensity={0.5} luminanceThreshold={1} />
+        </EffectComposer>
+      )}
 
       {/* Drag/touch-drag to rotate on every device. Zoom & pan stay off
           so wheel scrolling is never captured. */}
