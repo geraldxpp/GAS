@@ -13,7 +13,7 @@ import CtaBanner from "@/components/shared/CtaBanner";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Executed road, bridge, dam, building and urban infrastructure projects delivered by Gas Contracting Company Limited across Nigeria since 2007.",
+    "Executed road, bridge, dam, building and urban infrastructure projects delivered by GAS Contracting Company Limited across Nigeria since 2007.",
 };
 
 export default function ProjectsPage() {
@@ -22,7 +22,7 @@ export default function ProjectsPage() {
       <PageHeader
         eyebrow="Our Portfolio"
         title="Proven Delivery Across Nigeria"
-        description="Over ₦11 billion in executed road, bridge, dam, building and urban infrastructure contracts for federal, state and private sector clients since 2007. Filter by category to explore our track record."
+        description="Over ₦9 billion in executed road, bridge, dam, building and urban infrastructure contracts for federal, state and private sector clients since 2007. Filter by category to explore our track record."
       />
 
       <section className="bg-white py-24">

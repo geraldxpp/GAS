@@ -2,7 +2,7 @@
   "name": "gas-contracting-website",
   "version": "0.1.0",
   "private": true,
-  "description": "Corporate website for Gas Contracting Company Nigeria Limited — civil engineering & infrastructure.",
+  "description": "Corporate website for GAS Contracting Company Limited — engineering design & construction, Abuja.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

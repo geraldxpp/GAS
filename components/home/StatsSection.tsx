@@ -14,9 +14,9 @@
  *
  *  Figures are derived from the official company profile (2026):
  *    - Years: incorporated 23 April 2007 (CAC certificate).
- *    - ₦11B+: sum of the executed-projects schedule (₦11.48B).
+ *    - ₦9B+: sum of the executed projects shown on the site (₦9.77B).
  *    - 100+ equipment units: company-owned plant list (105 units).
- *    - States: Plateau, FCT, Delta, Nasarawa, Katsina, Adamawa, Anambra +
+ *    - States: Plateau, FCT, Delta, Nasarawa, Katsina, Anambra +
  *      client engagements beyond.
  * ─────────────────────────────────────────────────────────────────────────────
  */
@@ -37,7 +37,7 @@ type Stat = {
 
 const stats: Stat[] = [
   { value: 19, suffix: "", label: "Years of Engineering Delivery" },
-  { value: 11, prefix: "₦", suffix: "B+", label: "Contract Value Executed" },
+  { value: 9, prefix: "₦", suffix: "B+", label: "Contract Value Executed" },
   { value: 100, suffix: "+", label: "Owned Plant & Equipment Units" },
   { value: 8, suffix: "+", label: "States Served Across Nigeria" },
 ];

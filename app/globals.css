@@ -4,12 +4,13 @@
  * ─────────────────────────────────────────────────────────────────────────────
  *  BRAND DESIGN TOKENS — Gas Contracting Company Limited
  * ─────────────────────────────────────────────────────────────────────────────
- *  A fresh identity built around two ideas:
+ *  Identity built around two ideas:
  *
  *    brand   →  deep "engineering navy". Authoritative, institutional,
  *               reads well for B2B/B2G audiences.
- *    accent  →  "safety amber". A nod to high-visibility site equipment
- *               and PPE — used sparingly for CTAs and highlights.
+ *    accent  →  the corporate SKY BLUE sampled from the official GAS
+ *               logo — used for CTAs, highlights and iconography so the
+ *               whole site conforms to the company mark.
  *
  *  Tailwind v4 exposes every token below as a utility class, e.g.
  *  `bg-brand-950`, `text-accent-400`, `border-brand-200`.
@@ -30,11 +31,11 @@
   --color-brand-900: #12294d;
   --color-brand-950: #0a1a33;
 
-  /* Accent — safety amber */
-  --color-accent-300: #fcd34d;
-  --color-accent-400: #fbbf24;
-  --color-accent-500: #f59e0b;
-  --color-accent-600: #d97706;
+  /* Accent — corporate sky blue (sampled from the GAS logo) */
+  --color-accent-300: #7ecbee;
+  --color-accent-400: #45b3e6;
+  --color-accent-500: #1a9ad8;
+  --color-accent-600: #1479ad;
 
   /* Typography — Inter is loaded in app/layout.tsx via next/font */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,

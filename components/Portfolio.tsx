@@ -115,19 +115,6 @@ export const portfolioProjects: PortfolioProject[] = [
     image: "/projects/wellcarlton-carpark.jpg",
   },
   {
-    id: "sebore-tola-road",
-    title: "Reconstruction of Sebore–Tola–Biyeri Road (Phase I)",
-    category: "Roads & Bridges",
-    status: "Completed",
-    client: "Adamawa State Government",
-    location: "Adamawa State",
-    year: "2017",
-    value: "₦1.71B",
-    summary:
-      "Phase I reconstruction of the Sebore–Tola–Biyeri rural road corridor, restoring all-season access for surrounding communities.",
-    image: "/projects/sebore-tola-road.jpg",
-  },
-  {
     id: "daberan-dam",
     title: "Rehabilitation of Daberan Dam",
     category: "Water Resources",

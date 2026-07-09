@@ -62,7 +62,7 @@ export default function Hero() {
           {/* Supporting copy — condensed mission statement. */}
           <FadeIn delay={0.2}>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
-              Gas Contracting Company Limited is an engineering design and
+              GAS Contracting Company Limited is an engineering design and
               construction company delivering roads, bridges, dams, buildings
               and urban infrastructure — executed safely, to specification
               and on schedule for federal, state and private sector clients

@@ -82,8 +82,12 @@ const COLORS = {
   slab: "#e2e8f0",
   steel: "#64748b",
   glass: "#7dd3fc",
-  amber: "#f59e0b",
-  amberDark: "#d97706",
+  /* Corporate sky blue (from the GAS logo) — the crane and scaffolding
+     are "fleet-painted" in the company colour. */
+  amber: "#1a9ad8",
+  amberDark: "#1479ad",
+  /* Traffic cones stay safety orange — a realistic site detail. */
+  cone: "#f59e0b",
   gridCell: "#2e5c94",
   gridSection: "#3f75b0",
 } as const;
@@ -353,7 +357,7 @@ function Cone(props: Transform) {
   return (
     <mesh {...props} castShadow>
       <coneGeometry args={[0.14, 0.34, 12]} />
-      <meshStandardMaterial color={COLORS.amber} roughness={0.5} />
+      <meshStandardMaterial color={COLORS.cone} roughness={0.5} />
     </mesh>
   );
 }
@@ -369,7 +373,7 @@ function Barrier(props: Transform) {
       ))}
       <mesh position={[0, 0.34, 0]} castShadow>
         <boxGeometry args={[1.0, 0.1, 0.05]} />
-        <meshStandardMaterial color={COLORS.amber} roughness={0.5} />
+        <meshStandardMaterial color={COLORS.cone} roughness={0.5} />
       </mesh>
     </group>
   );
@@ -525,11 +529,11 @@ export default function ConstructionScene({
           scale={6}
           target={[0, 0, 0]}
         />
-        {/* Faint amber ground bounce — ties into the brand accent */}
+        {/* Faint sky-blue ground bounce — ties into the brand accent */}
         <Lightformer
           form="circle"
           intensity={0.5}
-          color="#f59e0b"
+          color="#1a9ad8"
           position={[0, -4, 2]}
           scale={7}
           target={[0, 2, 0]}

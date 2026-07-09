@@ -83,7 +83,7 @@ export default function About() {
       <PageHeader
         eyebrow="About Us"
         title="Engineering With Precision. Delivering With Integrity."
-        description="Gas Contracting Company Limited is an engineering design and construction firm headquartered in Abuja, serving federal, state and private sector clients nationwide since 2007."
+        description="GAS Contracting Company Limited is an engineering design and construction firm headquartered in Abuja, serving federal, state and private sector clients nationwide since 2007."
       />
 
       {/* ── 2. Who We Are ──────────────────────────────────────────────── */}
@@ -97,7 +97,7 @@ export default function About() {
             />
             <div className="mt-6 space-y-5 text-lg leading-relaxed text-slate-600">
               <p>
-                Incorporated in Nigeria on 23 April 2007 (RC 688521), Gas
+                Incorporated in Nigeria on 23 April 2007 (RC 688521), GAS
                 Contracting Company Limited is an engineering design and
                 construction company headquartered in Abuja. Privately owned,
                 the company enjoys the financial and technical backing of

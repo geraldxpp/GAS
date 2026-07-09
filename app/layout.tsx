@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     "bridge construction Nigeria",
     "dam rehabilitation",
     "construction company Abuja",
-    "Gas Contracting Company Limited",
+    "GAS Contracting Company Limited",
   ],
   openGraph: {
     type: "website",

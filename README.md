@@ -1,4 +1,4 @@
-# Gas Contracting Company Nigeria Limited — Corporate Website
+# GAS Contracting Company Limited — Corporate Website
 
 A modern, responsive corporate website built with **Next.js (App Router)**,
 **Tailwind CSS v4**, **framer-motion**, **lucide-react** and

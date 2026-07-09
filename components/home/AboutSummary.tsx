@@ -39,7 +39,7 @@ export default function AboutSummary() {
             eyebrow="Who We Are"
             id="about-summary-heading"
             title="A Trusted Partner for Critical Infrastructure"
-            description="Gas Contracting Company Limited exists to deliver sustainable, high-quality infrastructure and engineering solutions that drive economic growth and community development across Nigeria."
+            description="GAS Contracting Company Limited exists to deliver sustainable, high-quality infrastructure and engineering solutions that drive economic growth and community development across Nigeria."
           />
 
           {/* Differentiator checklist. */}

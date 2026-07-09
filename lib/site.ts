@@ -12,17 +12,17 @@
  */
 
 export const siteConfig = {
-  name: "Gas Contracting Company Limited",
+  name: "GAS Contracting Company Limited",
   shortName: "GAS Contracting",
   tagline: "Engineering Design & Construction — Roads, Bridges, Dams & Buildings",
   description:
-    "Gas Contracting Company Limited is an Abuja-based engineering design and construction company (RC 688521, est. 2007) delivering roads, bridges, dams, buildings and urban infrastructure for federal, state and private sector clients across Nigeria.",
+    "GAS Contracting Company Limited is an Abuja-based engineering design and construction company (RC 688521, est. 2007) delivering roads, bridges, dams, buildings and urban infrastructure for federal, state and private sector clients across Nigeria.",
 
   /* Registered head office (per Corporate Affairs certificate). */
   address: "No. 56 Essence Plaza, Lusaka Street, Wuse Zone 6, Abuja, Nigeria",
 
-  /* Contact channels (from company letterhead). */
-  phones: ["+234 706 222 2264", "+234 705 222 2292", "+234 812 222 2294"],
+  /* Contact line (per client, 2026-07-09). */
+  phones: ["0803 667 6150"],
   email: "info@gascontracting.biz",
   url: "https://www.gascontracting.biz",
 

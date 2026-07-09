@@ -22,7 +22,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Gas Contracting Company Limited — request a proposal or discuss your infrastructure project.",
+    "Get in touch with GAS Contracting Company Limited — request a proposal or discuss your infrastructure project.",
 };
 
 /* Contact channels rendered as cards. Values come from lib/site.ts
