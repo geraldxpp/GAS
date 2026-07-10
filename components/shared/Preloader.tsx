@@ -4,7 +4,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  *  <Preloader /> — full-screen brand reveal on first paint
  * ─────────────────────────────────────────────────────────────────────────────
- *  A navy curtain with the pulsing wordmark and a thin amber progress
+ *  A white curtain with the pulsing wordmark and a thin sky-blue progress
  *  bar. After ~1.6 s it slides up (agency-style ease curve) to reveal
  *  the hero. Because it is part of the server-rendered HTML, it also
  *  masks any flash while fonts / the 3D chunk warm up.
@@ -56,14 +56,14 @@ export default function Preloader() {
           exit={{ y: "-100%" }}
           // The classic "expensive" curtain ease — fast middle, soft ends.
           transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[999] grid place-items-center bg-brand-950"
+          className="fixed inset-0 z-[999] grid place-items-center bg-white"
         >
           <div className="flex flex-col items-center gap-8">
-            {/* Pulsing official wordmark on a white chip. */}
+            {/* Pulsing official wordmark — the curtain is white, so the
+                logo's rectangular white background is invisible. */}
             <motion.div
-              animate={{ opacity: [0.7, 1, 0.7] }}
+              animate={{ opacity: [0.55, 1, 0.55] }}
               transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
-              className="rounded-xl bg-white px-6 py-4"
             >
               <Image
                 src="/brand/logo.png"
@@ -71,12 +71,12 @@ export default function Preloader() {
                 width={521}
                 height={185}
                 priority
-                className="h-12 w-auto"
+                className="h-14 w-auto"
               />
             </motion.div>
 
-            {/* Thin amber progress bar timed to the curtain hold. */}
-            <div className="h-0.5 w-44 overflow-hidden rounded-full bg-white/10">
+            {/* Thin sky-blue progress bar timed to the curtain hold. */}
+            <div className="h-0.5 w-44 overflow-hidden rounded-full bg-slate-200">
               <motion.div
                 initial={{ width: "0%" }}
                 animate={{ width: "100%" }}
